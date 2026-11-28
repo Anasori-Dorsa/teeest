@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
 
 /* =========================
@@ -85,8 +84,9 @@ main li code {
   --out-bar: #3fb950;
 }
 
-[data-name*="output"] *,
-[class*="output" i] * {
+/* CHANGE 1: exclude the interactive "-demo" widgets from the forced monochrome/LTR styling */
+[data-name*="output"] *:not([id$="-demo"]):not([id$="-demo"] *),
+[class*="output" i] *:not([id$="-demo"]):not([id$="-demo"] *) {
   font-family: "Ubuntu Mono", "Fira Code", ui-monospace, Consolas, monospace !important;
   font-size: 0.92rem !important;
   font-weight: 400 !important;
@@ -108,6 +108,13 @@ main li code {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   direction: ltr;
   text-align: left !important;
+}
+
+/* CHANGE 2: for outputs that contain a "-demo" widget, switch the outer box back to RTL */
+[data-name*="output"]:has([id$="-demo"]),
+[class*="output" i]:has([id$="-demo"]) {
+  direction: rtl;
+  text-align: right !important;
 }
 
 [data-name*="output"]:not([data-name*="output"] *):not([class*="output" i] *)::before,
