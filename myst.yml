@@ -2,7 +2,7 @@
   plugins:
     - ./render-c-magic.mjs
   toc:
-    - file: part-two.ipynb
+    - file: part_two.ipynb
     - file: part_two.ipynb
 site:
   template: book-theme
