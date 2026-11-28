@@ -1,0 +1,34 @@
+name: deploy-book
+on:
+  push:
+    branches:
+      - main
+permissions:
+  contents: write
+jobs:
+  deploy-book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Hide code inputs
+        run: |
+          python - <<'PY'
+          import json
+          f = "part-two.ipynb"
+          nb = json.load(open(f, encoding="utf-8"))
+          for c in nb["cells"]:
+              if c["cell_type"] == "code":
+                  tags = c.setdefault("metadata", {}).setdefault("tags", [])
+                  if "remove-input" not in tags:
+                      tags.append("remove-input")
+          json.dump(nb, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+      - run: pip install jupyter-book==1.0.4
+      - run: jupyter-book build .
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_build/html
